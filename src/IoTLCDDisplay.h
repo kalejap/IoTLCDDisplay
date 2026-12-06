@@ -32,6 +32,11 @@
 template<>
 struct IoTLCDDriverTraits<LiquidCrystal_I2C>
 {
+    static LiquidCrystal_I2C make(uint8_t address, uint8_t cols, uint8_t rows)
+    {
+        return LiquidCrystal_I2C(address, cols, rows);
+    }
+    
     static void begin(LiquidCrystal_I2C& lcd, uint8_t /*cols*/, uint8_t /*rows*/)
     {
         lcd.init();
